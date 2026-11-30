@@ -17,7 +17,16 @@ const response = await client.beta.messages.create({
       authorization_token: token,
     },
   ],
-  tools: [{ type: "mcp_toolset", mcp_server_name: "github" }],
+  tools: [{
+      type: "mcp_toolset",
+      mcp_server_name: "github",
+      // Усі тули сервера вимкнені за замовчуванням (режим allowlist)
+      default_config: { enabled: false },
+      // Вмикаємо лише ті, що треба, ключ = назва тули на сервері
+      configs: {
+      search_repositories: { enabled: true },
+      },
+  }],
   betas: ["mcp-client-2025-11-20"],
 });
 
